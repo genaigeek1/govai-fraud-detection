@@ -1,0 +1,68 @@
+# Agency Data Source Registry
+
+agencies:
+  HHS:
+    full_name: "Health & Human Services / Medicaid"
+    data_types:
+      - claims (professional, institutional, pharmacy, dental)
+      - eligibility records
+      - provider enrollment
+    fraud_domains:
+      - provider billing fraud (FWA)
+      - eligibility fraud
+      - improper payments
+    bq_tables:
+      - medicaid_claims
+      - eligibility_records
+      - provider_enrollment
+
+  DMV:
+    full_name: "Department of Motor Vehicles"
+    data_types:
+      - driver licenses
+      - identity documents
+      - vehicle registrations
+    fraud_domains:
+      - identity fraud
+      - document fraud
+      - synthetic identity
+    bq_tables:
+      - dmv_identity_records
+
+  DPS:
+    full_name: "Department of Public Safety"
+    data_types:
+      - background checks
+      - identity verification
+      - document integrity records
+    fraud_domains:
+      - document integrity
+      - identity verification
+      - cross-agency federation
+    bq_tables:
+      - dps_verification_records
+
+  LABOR:
+    full_name: "Department of Labor / Unemployment Insurance"
+    data_types:
+      - UI claims
+      - claimant records
+      - wage data
+    fraud_domains:
+      - claimant fraud
+      - synthetic identity fraud
+      - pandemic-era overpayment recovery
+    bq_tables:
+      - ui_claims
+
+  DYS:
+    full_name: "Department of Youth Services"
+    data_types:
+      - benefits records
+      - eligibility data
+      - service delivery records
+    fraud_domains:
+      - benefits eligibility fraud
+      - cross-program fraud
+    bq_tables:
+      - dys_benefits_records

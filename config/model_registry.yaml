@@ -1,0 +1,58 @@
+# Model Registry — Ensemble Configuration
+
+ensemble:
+  version: "v1.0"
+  weights:
+    isolation_forest: 0.20
+    xgboost: 0.40
+    autoencoder: 0.15
+    graph_network: 0.25
+
+models:
+  isolation_forest:
+    type: "unsupervised"
+    algorithm: "sklearn.ensemble.IsolationForest"
+    contamination: 0.05
+    n_estimators: 200
+    use_case: "Initial anomaly detection without labeled data"
+
+  xgboost:
+    type: "supervised"
+    algorithm: "xgboost.XGBClassifier"
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    use_case: "High-precision fraud classification with labeled data"
+    requires: "fraud_labels table with confirmed cases"
+
+  autoencoder:
+    type: "semi-supervised"
+    algorithm: "tensorflow.keras.Sequential"
+    encoding_dim: 8
+    epochs: 50
+    use_case: "Claims pattern deviation detection"
+    requires: "tensorflow >= 2.15"
+
+  graph_network:
+    type: "graph-derived"
+    source: "Spanner Graph FraudGraph"
+    signals:
+      - referral_loop_flag
+      - network_size
+      - shared_bank_account_flag
+    use_case: "Collusion ring detection via entity relationships"
+
+feature_columns:
+  - billing_velocity_7d
+  - billing_velocity_30d
+  - peer_ratio
+  - upcoding_score
+  - after_hours_pct
+  - duplicate_claim_count
+  - shared_address_count
+  - identity_mismatch_score
+  - agency_count
+  - referral_loop_flag
+  - network_size
+  - shared_bank_account_flag
+  - geographic_anomaly_flag

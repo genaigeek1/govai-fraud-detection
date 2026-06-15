@@ -1,0 +1,11 @@
+claim_id,agency_code,claim_date,claim_amount,claim_type,provider_npi,provider_name,provider_specialty,provider_zip,beneficiary_id,beneficiary_zip,diagnosis_codes,procedure_codes,place_of_service,units,paid_amount,denied_flag
+MC-2024-001,HHS,2024-03-15,285.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-001,55402,E11.9|I10,99214,11,1,228.00,false
+MC-2024-002,HHS,2024-03-15,520.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-002,55401,E11.65|I10,99215|93000,11,1,416.00,false
+MC-2024-003,HHS,2024-03-15,285.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-003,55401,M54.5,99214,11,1,228.00,false
+MC-2024-004,HHS,2024-03-16,425.00,professional,5678901234,Metro Health Partners,Family Medicine,55102,BEN-004,55103,J06.9,99213|71046,11,1,340.00,false
+MC-2024-005,HHS,2024-03-16,150.00,professional,5678901234,Metro Health Partners,Family Medicine,55102,BEN-005,55401,J20.9,99212,11,1,120.00,false
+MC-2024-006,HHS,2024-03-17,890.00,professional,9012345678,Precision Diagnostics LLC,Radiology,55408,BEN-001,55402,M54.5|M79.3,72148|72149,22,2,712.00,false
+MC-2024-007,HHS,2024-03-17,285.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-006,55401,E78.5,99214,11,1,228.00,false
+MC-2024-008,HHS,2024-03-17,285.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-007,55401,E11.9,99214,11,1,228.00,false
+MC-2024-009,HHS,2024-03-18,1250.00,institutional,3456789012,Northside Surgical Center,General Surgery,55411,BEN-002,55401,K80.20,47562,24,1,1000.00,false
+MC-2024-010,HHS,2024-03-18,285.00,professional,1234567890,Wellness Medical Group,Internal Medicine,55401,BEN-008,55401,I10|E78.5,99214,11,1,228.00,false

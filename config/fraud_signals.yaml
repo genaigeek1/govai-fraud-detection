@@ -1,0 +1,78 @@
+# Fraud Signal Definitions and Thresholds
+# Each signal maps to a feature in the ML pipeline
+
+signals:
+  billing_velocity:
+    description: "Provider billing rate exceeds specialty peer benchmarks"
+    feature: "billing_velocity_7d"
+    threshold_warning: 2.0    # 2x peer median
+    threshold_critical: 5.0   # 5x peer median
+    weight: 0.15
+
+  upcoding:
+    description: "Systematic selection of higher-paying procedure codes"
+    feature: "upcoding_score"
+    threshold_warning: 0.15   # 15% excess in Level 4+5
+    threshold_critical: 0.30
+    weight: 0.12
+
+  after_hours_billing:
+    description: "Disproportionate billing during non-standard hours"
+    feature: "after_hours_pct"
+    threshold_warning: 0.20   # >20% after hours
+    threshold_critical: 0.40
+    weight: 0.08
+
+  duplicate_claims:
+    description: "Same provider-patient-date-procedure billed multiple times"
+    feature: "duplicate_claim_count"
+    threshold_warning: 3
+    threshold_critical: 10
+    weight: 0.10
+
+  shared_address_clustering:
+    description: "Multiple beneficiaries registered at same residential address"
+    feature: "shared_address_count"
+    threshold_warning: 5
+    threshold_critical: 10
+    weight: 0.12
+
+  identity_mismatch:
+    description: "Name/DOB inconsistencies across agency records for same SSN"
+    feature: "identity_mismatch_score"
+    threshold_warning: 0.5
+    threshold_critical: 0.8
+    weight: 0.10
+
+  referral_loop:
+    description: "Provider participates in circular referral pattern"
+    feature: "referral_loop_flag"
+    threshold_warning: true
+    weight: 0.15
+
+  shared_bank_account:
+    description: "Multiple providers depositing to same bank account"
+    feature: "shared_bank_account_flag"
+    threshold_warning: true
+    weight: 0.10
+
+  geographic_impossibility:
+    description: "Beneficiary billed by providers in distant locations same day"
+    feature: "geographic_anomaly_flag"
+    threshold_warning: true
+    weight: 0.08
+
+# Risk tier thresholds (ensemble output)
+risk_tiers:
+  CRITICAL:
+    min_score: 0.90
+    action: "Immediate SIU escalation. Suspend payments."
+  HIGH:
+    min_score: 0.75
+    action: "SIU investigation within 5 business days."
+  MEDIUM:
+    min_score: 0.50
+    action: "Analyst review. Request documentation."
+  LOW:
+    min_score: 0.0
+    action: "Monitor. No action required."

@@ -1,0 +1,22 @@
+[
+  {"name": "claim_id",          "type": "STRING",   "mode": "REQUIRED", "description": "Unique claim identifier"},
+  {"name": "agency_code",       "type": "STRING",   "mode": "REQUIRED", "description": "Source agency (HHS, DMV, DPS, LABOR, DYS)"},
+  {"name": "claim_date",        "type": "DATE",     "mode": "REQUIRED", "description": "Date of service (partition key)"},
+  {"name": "claim_amount",      "type": "FLOAT64",  "mode": "REQUIRED"},
+  {"name": "claim_type",        "type": "STRING",   "mode": "NULLABLE", "description": "professional, institutional, pharmacy, dental"},
+  {"name": "provider_npi",      "type": "STRING",   "mode": "NULLABLE", "description": "National Provider Identifier"},
+  {"name": "provider_name",     "type": "STRING",   "mode": "NULLABLE"},
+  {"name": "provider_specialty", "type": "STRING",  "mode": "NULLABLE"},
+  {"name": "provider_zip",      "type": "STRING",   "mode": "NULLABLE"},
+  {"name": "beneficiary_token", "type": "STRING",   "mode": "REQUIRED", "description": "DLP-tokenized beneficiary ID"},
+  {"name": "beneficiary_dob_token", "type": "STRING","mode": "NULLABLE", "description": "DLP-tokenized DOB"},
+  {"name": "beneficiary_zip",   "type": "STRING",   "mode": "NULLABLE"},
+  {"name": "diagnosis_codes",   "type": "STRING",   "mode": "REPEATED", "description": "ICD-10 diagnosis codes"},
+  {"name": "procedure_codes",   "type": "STRING",   "mode": "REPEATED", "description": "CPT/HCPCS procedure codes"},
+  {"name": "place_of_service",  "type": "STRING",   "mode": "NULLABLE"},
+  {"name": "units",             "type": "INT64",    "mode": "NULLABLE"},
+  {"name": "paid_amount",       "type": "FLOAT64",  "mode": "NULLABLE"},
+  {"name": "denied_flag",       "type": "BOOLEAN",  "mode": "NULLABLE"},
+  {"name": "severity_flag",     "type": "STRING",   "mode": "NULLABLE", "description": "NORMAL, REVIEW, FLAGGED"},
+  {"name": "ingested_at",       "type": "TIMESTAMP","mode": "REQUIRED"}
+]

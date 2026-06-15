@@ -1,0 +1,15 @@
+[
+  {"name": "entity_id",           "type": "STRING",   "mode": "REQUIRED", "description": "Cross-agency golden entity ID"},
+  {"name": "entity_type",         "type": "STRING",   "mode": "REQUIRED", "description": "PROVIDER, BENEFICIARY, ORGANIZATION"},
+  {"name": "resolution_method",   "type": "STRING",   "mode": "REQUIRED", "description": "DETERMINISTIC, PROBABILISTIC, GRAPH"},
+  {"name": "match_confidence",    "type": "FLOAT64",  "mode": "REQUIRED", "description": "0.0 to 1.0 match confidence"},
+  {"name": "source_agencies",     "type": "STRING",   "mode": "REPEATED", "description": "Contributing agency codes"},
+  {"name": "source_record_count", "type": "INT64",    "mode": "REQUIRED", "description": "Number of source records linked"},
+  {"name": "name_hash",           "type": "STRING",   "mode": "NULLABLE", "description": "Tokenized name for matching"},
+  {"name": "ssn_token",           "type": "STRING",   "mode": "NULLABLE", "description": "DLP-tokenized SSN"},
+  {"name": "dob_token",           "type": "STRING",   "mode": "NULLABLE", "description": "DLP-tokenized DOB"},
+  {"name": "address_hash",        "type": "STRING",   "mode": "NULLABLE", "description": "Standardized address hash"},
+  {"name": "npi",                 "type": "STRING",   "mode": "NULLABLE", "description": "NPI for provider entities"},
+  {"name": "created_at",          "type": "TIMESTAMP","mode": "REQUIRED"},
+  {"name": "updated_at",          "type": "TIMESTAMP","mode": "REQUIRED"}
+]
